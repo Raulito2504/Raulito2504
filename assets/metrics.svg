@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="120" viewBox="0 0 900 120" role="img" aria-label="Métricas de Carbuster: ~200 endpoints REST, 29 tablas en PostgreSQL, 22 módulos del panel administrativo, sitio bilingüe ES/EN.">
+  <style>
+    .card { fill: #0D1117; stroke: #30363D; }
+    .value { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 34px; font-weight: 700; fill: #58A6FF; }
+    .label { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 14px; fill: #8B949E; }
+    .accent { fill: #3FB950; }
+    .fade { opacity: 0; animation: fade 0.5s ease-out forwards; }
+    @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+
+  <g class="fade" style="animation-delay: 0.1s">
+    <rect x="0.5" y="0.5" width="209" height="119" rx="10" class="card" />
+    <rect x="0.5" y="0.5" width="4" height="119" rx="2" class="accent" />
+    <text x="24" y="56" class="value">~200</text>
+    <text x="24" y="88" class="label">endpoints REST</text>
+  </g>
+  <g class="fade" style="animation-delay: 0.3s">
+    <rect x="230.5" y="0.5" width="209" height="119" rx="10" class="card" />
+    <rect x="230.5" y="0.5" width="4" height="119" rx="2" class="accent" />
+    <text x="254" y="56" class="value">29</text>
+    <text x="254" y="88" class="label">tablas en PostgreSQL</text>
+  </g>
+  <g class="fade" style="animation-delay: 0.5s">
+    <rect x="460.5" y="0.5" width="209" height="119" rx="10" class="card" />
+    <rect x="460.5" y="0.5" width="4" height="119" rx="2" class="accent" />
+    <text x="484" y="56" class="value">22</text>
+    <text x="484" y="88" class="label">módulos del panel admin</text>
+  </g>
+  <g class="fade" style="animation-delay: 0.7s">
+    <rect x="690.5" y="0.5" width="209" height="119" rx="10" class="card" />
+    <rect x="690.5" y="0.5" width="4" height="119" rx="2" class="accent" />
+    <text x="714" y="56" class="value">ES / EN</text>
+    <text x="714" y="88" class="label">sitio público bilingüe</text>
+  </g>
+</svg>

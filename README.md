@@ -1,56 +1,91 @@
-# Raúl Antonio Arias Rafael
-### Desarrollador Front-End
+<div align="center">
 
-## Acerca de mí
-Soy un desarrollador frontend junior con experiencia en React, Tailwind CSS y JavaScript. Me apasiona la creación de interfaces intuitivas, optimizadas y responsivas. Me especializo en el desarrollo de componentes reutilizables, integración con APIs y optimización del rendimiento en aplicaciones web. Estoy enfocado en la accesibilidad, el diseño UI/UX y la mejora continua de la experiencia del usuario.
+<img src="./assets/hero.svg" width="100%" alt="Terminal: Raúl Antonio Arias Rafael, Full Stack Developer en Cancún. Stack React, Next.js, TypeScript, Node.js, Express y PostgreSQL. Carbuster en producción.">
 
-## Áreas de interés
-* 💻 Desarrollo de interfaces de usuario modernas y responsivas
-* 🎨 Diseño UI/UX y experiencia de usuario
-* 📊 Integración de APIs y manejo de datos en tiempo real
-* 🔄 Creación de componentes reutilizables
-* 📱 Desarrollo web adaptable a múltiples dispositivos
+[![Email](https://img.shields.io/badge/Email-raulariasrafael%40gmail.com-0D1117?style=flat-square&logo=gmail&logoColor=white)](mailto:raulariasrafael@gmail.com)
+[![Carbuster](https://img.shields.io/badge/En_producción-rentadecarrosencancun.mx-0D1117?style=flat-square&logo=googlechrome&logoColor=3FB950)](https://rentadecarrosencancun.mx)
+![Ubicación](https://img.shields.io/badge/Cancún,_México-0D1117?style=flat-square&logo=googlemaps&logoColor=white)
 
-## Formación académica
-* 🎓 Técnico en Tecnologías de la Información - Universidad Tecnológica de Cancún (2023-2025)
-* 🎓 Técnico en Administración de Empresa - Colegio De Bachilleres Cancún 2 (2021-2023)
+</div>
 
-## Certificaciones y cursos
-* 📜 CCNA: Switching, Routing, and Wireless Essentials
-* 📜 Cisco JavaScript Essentials 1
-* 📜 Cisco JavaScript Essentials 2
+## Sobre mí
 
-## Experiencia profesional
-* **ChaacApp (Nov-Dic 2024)** - Desarrollador Frontend
-  * Desarrollé el frontend de una aplicación meteorológica con React y Tailwind CSS
-  * Implementé componentes reutilizables mejorando la mantenibilidad del código
-  * Optimicé el rendimiento con lazy loading e interacciones fluidas
-  * Integré APIs para manejar datos en tiempo real
-  
-* **SpectralApp (Ene-Feb 2024)** - Desarrollador FullStack JR
-  * Desarrollé el frontend con HTML, CSS y JavaScript
-  * Implementé sistema de login con PHP en el backend
-  * Mejoré la usabilidad y diseño de la aplicación
+Desarrollador Full Stack. Diseñé, construí y desplegué **yo solo** un sistema integral de renta de autos que hoy opera en producción para un cliente real. Me interesa la arquitectura en capas, la seguridad de APIs y escribir código que otra persona pueda mantener.
 
-## Tecnologías
-* **Frontend**: React, JavaScript, HTML5, CSS3, Tailwind CSS
-* **Herramientas**: Git, VS Code, npm
-* **Backend**: Conocimientos básicos de PHP
-* **Bases de datos**: Conocimientos de MySQL
+Estudio **Ingeniería en Desarrollo y Gestión de Software** en la UT Cancún (egreso: mayo 2027) y busco un rol **Full Stack o Backend**.
 
-## Habilidades adicionales
-* 🤝 Comunicación efectiva
-* 👥 Trabajo en equipo
-* 🔄 Adaptabilidad a nuevas tecnologías
-* 💡 Resolución de problemas
+---
 
-## Colaboración
-Busco un equipo donde pueda seguir perfeccionando mis habilidades y aportar soluciones innovadoras. Interesado en proyectos de desarrollo web frontend con enfoque en experiencia de usuario y rendimiento.
+## Caso de estudio: Carbuster
 
-## Contacto
-* 📧 Email: raulariasrafael@gmail.com
-* 🐙 GitHub: [@Raulito2504](https://github.com/Raulito2504)
-* 📍 Ubicación: Cancún, México
+<img src="./assets/metrics.svg" width="100%" alt="~200 endpoints REST, 29 tablas en PostgreSQL, 22 módulos del panel administrativo, sitio público bilingüe ES/EN.">
 
-## Dato curioso
-⚡ Me apasiona la meteorología, lo que me inspiró a trabajar en el proyecto ChaacApp, donde pude combinar mi interés por los fenómenos atmosféricos con el desarrollo frontend.
+Sistema de gestión para una empresa de renta de autos en Cancún: reservas en línea, contratos con firma digital, tarifas por temporada, flota y métricas del negocio. Empezó como mis estadías profesionales (mayo 2025) y el cliente me contrató para concluirlo (abril 2026). El código es propiedad del cliente, por eso el repositorio es privado.
+
+### Arquitectura
+
+```mermaid
+flowchart LR
+    W["Sitio público<br/>Next.js · ES/EN"]
+    A["Panel administrativo<br/>React + TypeScript"]
+
+    subgraph API["API REST · Node.js + Express"]
+        direction TB
+        R["Rutas"] --> M["Middlewares<br/>JWT · RBAC · validación · rate limit"]
+        M --> C["Controladores"] --> S["Servicios"] --> RP["Repositorios + mappers"]
+    end
+
+    W -- "HTTPS + Cloudflare Turnstile" --> API
+    A -- "JWT en cookie httpOnly" --> API
+    RP --> DB[("PostgreSQL<br/>Railway")]
+    S --> CL["Cloudinary<br/>imágenes y PDFs"]
+    S --> BR["Brevo<br/>correo transaccional"]
+    S --> PD["Puppeteer + Handlebars<br/>contratos PDF"]
+```
+
+### Decisiones técnicas
+
+| Problema | Solución |
+|---|---|
+| Separar reglas de negocio del acceso a datos | Arquitectura en capas con patrón **Repository** y **Data Mapper** |
+| Proteger una API pública y un panel interno | JWT en cookies httpOnly, **RBAC** de 3 roles, rate limiting por ruta, Helmet y Cloudflare Turnstile; corrección de un **IDOR** |
+| Contratos con validez y trazabilidad | Firma táctil con **hash SHA-256**, guardado en Cloudinary con compensación (**Saga**) si la subida falla |
+| Entregar el contrato al cliente sin pasos manuales | PDF generado con Puppeteer + Handlebars y envío automático con Brevo |
+| Estado del servidor en el panel | TanStack Query con invalidación de caché después de cada mutación |
+
+**Despliegue:** API y PostgreSQL en Railway, frontends en Netlify y dominio propio con SSL.
+
+---
+
+## Stack
+
+<p>
+  <img src="https://skillicons.dev/icons?i=react,nextjs,ts,js,tailwind,vite" alt="React, Next.js, TypeScript, JavaScript, Tailwind CSS, Vite"><br>
+  <img src="https://skillicons.dev/icons?i=nodejs,express,nestjs,postgres,mysql,py" alt="Node.js, Express, NestJS, PostgreSQL, MySQL, Python"><br>
+  <img src="https://skillicons.dev/icons?i=git,github,netlify,cloudflare,vscode" alt="Git, GitHub, Netlify, Cloudflare, VS Code">
+</p>
+
+---
+
+## Otros proyectos
+
+| Proyecto | Qué es | Stack |
+|---|---|---|
+| [**FitBack API**](https://github.com/Raulito2504/FitBack) | API REST para app de fitness: JWT (registro, login, refresh), validación con Joi, arquitectura modular | Node.js · Express · PostgreSQL |
+| [**TimeBoxing**](https://github.com/Raulito2504/TimeBoxingARaf) | App de gestión de tiempo con backend y frontend separados | NestJS · React |
+| [**Pokédex Compose**](https://github.com/Raulito2504/PokedexComposeAntonio91) | App Android con UI declarativa | Kotlin · Jetpack Compose |
+
+---
+
+## Formación
+
+- **Ingeniería en Desarrollo y Gestión de Software**, UT Cancún · 2025 – 2027 (en curso)
+- **TSU en Tecnologías de la Información, área Desarrollo de Software Multiplataforma**, UT Cancún · 2023 – 2025
+- **Cisco Networking Academy:** Data Analytics Essentials (2026), JavaScript Essentials 2 (2024), CCNAv7: Switching, Routing, and Wireless Essentials (2024)
+
+<div align="center">
+<br>
+
+¿Tienes un proyecto o una vacante? **[raulariasrafael@gmail.com](mailto:raulariasrafael@gmail.com)**
+
+</div>

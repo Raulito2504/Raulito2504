@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="290" viewBox="0 0 900 290" role="img" aria-label="Terminal: Raúl Antonio Arias Rafael, Full Stack Developer. Stack: React, Next.js, TypeScript, Node.js, Express, PostgreSQL. Carbuster en producción.">
+  <style>
+    .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 16px; }
+    .title { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13px; fill: #8B949E; }
+    .prompt { fill: #3FB950; }
+    .cmd { fill: #E6EDF3; }
+    .muted { fill: #8B949E; }
+    .name { fill: #E6EDF3; font-weight: 700; }
+    .role { fill: #58A6FF; }
+    .key { fill: #D2A8FF; }
+    .str { fill: #A5D6FF; }
+    .ok { fill: #3FB950; font-weight: 700; }
+    .reveal { opacity: 0; animation: reveal 0.2s ease-out forwards; }
+    .cursor { opacity: 0; animation: reveal 0.01s forwards 5s, blink 1s steps(1) infinite 5s; }
+    @keyframes reveal { to { opacity: 1; } }
+    @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0; } }
+  </style>
+
+  <defs>
+    <clipPath id="type-whoami">
+      <rect x="40" y="56" height="24" width="0">
+        <animate attributeName="width" from="0" to="120" begin="0.3s" dur="0.6s" fill="freeze" />
+      </rect>
+    </clipPath>
+    <clipPath id="type-stack">
+      <rect x="40" y="114" height="24" width="0">
+        <animate attributeName="width" from="0" to="200" begin="1.7s" dur="0.7s" fill="freeze" />
+      </rect>
+    </clipPath>
+    <clipPath id="type-curl">
+      <rect x="40" y="196" height="24" width="0">
+        <animate attributeName="width" from="0" to="470" begin="3.3s" dur="0.9s" fill="freeze" />
+      </rect>
+    </clipPath>
+  </defs>
+
+  <rect width="900" height="290" rx="12" fill="#0D1117" />
+  <rect x="0.5" y="0.5" width="899" height="289" rx="12" fill="none" stroke="#30363D" />
+  <path d="M12 0.5 H888 A11.5 11.5 0 0 1 899.5 12 V36 H0.5 V12 A11.5 11.5 0 0 1 12 0.5 Z" fill="#161B22" />
+  <line x1="0.5" y1="36" x2="899.5" y2="36" stroke="#30363D" />
+  <circle cx="22" cy="18" r="6" fill="#FF5F56" />
+  <circle cx="42" cy="18" r="6" fill="#FFBD2E" />
+  <circle cx="62" cy="18" r="6" fill="#27C93F" />
+  <text x="450" y="23" text-anchor="middle" class="title">raul@cancun: ~</text>
+
+  <text x="40" y="74" class="mono" clip-path="url(#type-whoami)"><tspan class="prompt">$</tspan><tspan class="cmd"> whoami</tspan></text>
+  <text x="40" y="100" class="mono reveal" style="animation-delay: 1.1s"><tspan class="name">Raúl Antonio Arias Rafael</tspan><tspan class="muted"> · </tspan><tspan class="role">Full Stack Developer</tspan><tspan class="muted"> · Cancún, MX</tspan></text>
+
+  <text x="40" y="132" class="mono" clip-path="url(#type-stack)"><tspan class="prompt">$</tspan><tspan class="cmd"> cat stack.json</tspan></text>
+  <text x="40" y="158" class="mono reveal" style="animation-delay: 2.6s"><tspan class="muted">{ </tspan><tspan class="key">"frontend"</tspan><tspan class="muted">: [</tspan><tspan class="str">"React", "Next.js", "TypeScript"</tspan><tspan class="muted">],</tspan></text>
+  <text x="59" y="182" class="mono reveal" style="animation-delay: 2.8s"><tspan class="key">"backend"</tspan><tspan class="muted">: [</tspan><tspan class="str">"Node.js", "Express", "PostgreSQL"</tspan><tspan class="muted">] }</tspan></text>
+
+  <text x="40" y="214" class="mono" clip-path="url(#type-curl)"><tspan class="prompt">$</tspan><tspan class="cmd"> curl -sI https://rentadecarrosencancun.mx</tspan></text>
+  <text x="40" y="240" class="mono reveal" style="animation-delay: 4.4s"><tspan class="ok">HTTP/2 200</tspan><tspan class="muted">  # Carbuster: sistema integral de renta de autos, en producción</tspan></text>
+
+  <text x="40" y="272" class="mono reveal" style="animation-delay: 4.8s"><tspan class="prompt">$</tspan></text>
+  <rect x="56" y="258" width="10" height="18" fill="#E6EDF3" class="cursor" />
+</svg>
