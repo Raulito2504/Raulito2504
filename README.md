@@ -2,6 +2,7 @@
 
 <img src="./assets/hero.svg" width="100%" alt="Terminal: Raúl Antonio Arias Rafael, Full Stack Developer en Cancún. Stack React, Next.js, TypeScript, Node.js, Express y PostgreSQL. Carbuster en producción.">
 
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Raúl_Arias-0D1117?style=flat-square&logo=linkedin&logoColor=0A66C2)](https://www.linkedin.com/in/raul-antonio-arias-rafael-91752229a)
 [![Email](https://img.shields.io/badge/Email-raulariasrafael%40gmail.com-0D1117?style=flat-square&logo=gmail&logoColor=white)](mailto:raulariasrafael@gmail.com)
 [![Carbuster](https://img.shields.io/badge/En_producción-rentadecarrosencancun.mx-0D1117?style=flat-square&logo=googlechrome&logoColor=3FB950)](https://rentadecarrosencancun.mx)
 ![Ubicación](https://img.shields.io/badge/Cancún,_México-0D1117?style=flat-square&logo=googlemaps&logoColor=white)
